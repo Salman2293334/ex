@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="script.js">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wallet"></i> Daily Expense Tracker</h1>
+            <p class="subtitle">Track your daily expenses and manage your budget</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="summary-card">
+                <h3><i class="fas fa-coins"></i> Total Expenses</h3>
+                <p id="totalExpense">$0</p>
+            </div>
+            <div class="summary-card">
+                <h3><i class="fas fa-calendar-day"></i> Today's Expenses</h3>
+                <p id="todayExpense">$0</p>
+            </div>
+            <div class="summary-card">
+                <h3><i class="fas fa-list"></i> Total Entries</h3>
+                <p id="totalEntries">0</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="amount"><i class="fas fa-dollar-sign"></i> Amount ($)</label>
+                        <input type="number" id="amount" step="0.01" min="0.01" required>
+                        <small class="error-message" id="amountError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category"><i class="fas fa-tags"></i> Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="food">Food & Dining</option>
+                            <option value="transport">Transportation</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="bills">Bills & Utilities</option>
+                            <option value="health">Health</option>
+                            <option value="education">Education</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <small class="error-message" id="categoryError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description"><i class="fas fa-edit"></i> Description</label>
+                        <input type="text" id="description" placeholder="What did you spend on?" maxlength="100">
+                        <small class="error-message" id="descriptionError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date"><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="date" required>
+                        <small class="error-message" id="dateError"></small>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Add Expense
+                        </button>
+                        <button type="button" id="clearBtn" class="btn btn-secondary">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="display-section">
+                <h2><i class="fas fa-history"></i> Expense History</h2>
+                
+                <div class="filter-controls">
+                    <input type="text" id="searchInput" placeholder="Search expenses...">
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="food">Food & Dining</option>
+                        <option value="transport">Transportation</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="health">Health</option>
+                        <option value="education">Education</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="expense-list" id="expenseList">
+                    <!-- Expenses will be dynamically added here -->
+                    <p class="empty-message" id="emptyMessage">No expenses added yet. Start tracking!</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Daily Expense Tracker &copy; 2024 | JavaScript Project</p>
+            <p class="footer-info">
+                <span id="lastUpdate">Last updated: --</span>
+                <span id="expenseCount">Total expenses: 0</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
